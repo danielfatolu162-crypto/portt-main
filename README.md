@@ -1,128 +1,68 @@
-# Charles | Personal Portfolio
+# Daniel's Portfolio
 
-A modern, responsive personal portfolio website with a dark, futuristic glassmorphism design. It showcases my skills, services and projects as a Computer Engineering student, frontend developer and AI builder.
+A modern, editorial-style portfolio built with plain HTML, CSS and JavaScript.
+Light theme by default, with a dark mode toggle. Fully responsive with a working mobile menu.
 
----
-
-## Features
-
-- Dark glassmorphism design with blue and cyan accents
-- Fully responsive (desktop, tablet and mobile)
-- Slide-in mobile navigation menu
-- Sections: Home, About, Skills, Services, Projects, Contact
-- Working contact form powered by EmailJS
-- Social links (GitHub, LinkedIn, WhatsApp, X)
-- Smooth scrolling and hover animations
-- Accessible: keyboard focus styles, labelled icons, reduced-motion support
-
----
-
-## Built With
-
-- **HTML5**
-- **CSS3** (CSS variables, Grid, Flexbox)
-- **JavaScript** (menu toggle and contact form)
-- [Font Awesome](https://fontawesome.com/) for icons
-- [Google Fonts](https://fonts.google.com/): Sora and Manrope
-- [EmailJS](https://www.emailjs.com/) for the contact form
-
----
-
-## Project Structure
+## Files
 
 ```
-portfolio/
-├── index.html      # Page structure and content
-├── style.css       # All styling (colours and sizes are variables at the top)
-├── app.js          # Mobile menu and contact form logic
-├── MY IMAGE.jpeg   # Profile photo
-└── README.md
+portt-main/
+├── index.html       page content (hero, about, services, contact)
+├── style.css        all design (colors and fonts are at the top)
+├── app.js           project list, theme, menu, gallery, contact form
+├── MY IMAGE.jpeg    your portrait (used in the header and hero)
+├── verisight image view 2.png, verisight image view.png, signin.png
+└── projects/        (new, optional) project screenshots: auren.jpg, lumea.jpg ...
 ```
 
----
+To update your site, replace `index.html`, `style.css`, `app.js` and `README.md` with these new versions.
 
-## Getting Started
+## Add a new project (the main thing you will do)
 
-1. **Download or clone** the project:
-   ```bash
-   git clone https://github.com/your-username/your-repo-name.git
-   ```
-2. **Open the folder** in VS Code.
-3. **Run it** by opening `index.html` in your browser, or use the **Live Server** extension for automatic refresh while you edit.
+Open `app.js` and copy one block inside the `PROJECTS` list. Paste it at the top and change the values:
 
-No build tools or installs are needed.
+```js
+{
+  id: 'myproject',            // short name, no spaces
+  title: 'My Project',
+  category: 'web',            // 'web' or 'ai'
+  status: 'live',             // 'live' or 'wip'
+  color: '#2d6a4f',           // placeholder thumbnail color
+  description: 'One or two sentences about the project.',
+  stack: ['HTML', 'CSS', 'JavaScript'],
+  url: 'https://your-project.netlify.app'
+},
+```
 
----
+Do not forget the comma after each block. Project numbers, filter counts and the "Live projects" number in the hero update by themselves.
 
-## Customising
+## Add project screenshots (optional but recommended)
 
-### Change the colours
-Open `style.css` and edit the variables in the **DESIGN TOKENS** section at the top:
+1. Create a folder called `projects` next to `index.html`.
+2. Save a screenshot of each project as `projects/<id>.jpg` using the project's `id`, for example `projects/auren.jpg`, `projects/lumea.jpg`, `projects/chronos.jpg`.
+3. Best size is about 1280 x 800. Until a screenshot exists, a colored panel with the project name is shown.
+
+## Change colors and fonts
+
+Open `style.css`. Everything is controlled in section 1:
 
 ```css
-:root{
-    --primary:#3B82F6;
-    --secondary:#22D3EE;
-    --background:#04060F;
-}
+--bg:      #f1efe9;   /* page background */
+--ink:     #121211;   /* text and dark buttons */
+--accent:  #e8431a;   /* orange-red accent */
 ```
 
-### Change the content
-Edit `index.html`. Each section is marked with a comment such as `<!-- ===== SKILLS ===== -->`.
+The dark mode colors are right below, under `[data-theme="dark"]`.
 
-### Set up the contact form (EmailJS)
-1. Create a free account at [emailjs.com](https://www.emailjs.com/).
-2. Add an email service and an email template.
-3. Copy your **Public Key**, **Service ID** and **Template ID** into `app.js`.
-4. The form fields use these names, so use them in your template: `from_name`, `from_email`, `subject`, `message`.
+## Other quick edits
 
----
+- **Use your other photo:** in `index.html`, change `MY IMAGE.jpeg` to `new image.jpeg` (it appears in the header and in the hero).
+- **VeriSight gallery:** edit the `shots` list in `app.js` (file names and captions).
+- **Skills:** edit the list in the About section of `index.html`. The pips use `l1` (learning), `l2` (intermediate) and `l3` (advanced).
+- **Contact form:** it still uses your EmailJS keys at the bottom of `app.js`. If you ever change your EmailJS account, update them there.
 
-## Sections
+## Notes
 
-| Section  | What it shows                                  |
-|----------|------------------------------------------------|
-| Home     | Introduction, role and call-to-action buttons  |
-| About    | Short bio, education, specialization and goal  |
-| Skills   | HTML5, CSS3, JavaScript, Python, Node.js, PostgreSQL, Git and more |
-| Services | Web development, responsive design, AI solutions |
-| Projects | VeriSight AI, Student Information System, this portfolio |
-| Contact  | Contact details, social links and message form |
-
----
-
-## Featured Projects
-
-- **VeriSight AI** (in development): AI-powered platform for detecting AI-generated images, videos, text and audio.
-- **Student Information System** (academic): desktop app for managing student records, built with Python, Tkinter and SQLite.
-- **Personal Portfolio** (current): this website.
-
----
-
-## Deployment
-
-The site is static, so it can be hosted for free on:
-
-- [GitHub Pages](https://pages.github.com/)
-- [Netlify](https://www.netlify.com/)
-- [Vercel](https://vercel.com/)
-
-Tip: rename `MY IMAGE.jpeg` to `my-image.jpeg` (and update the `src` in `index.html`) to avoid problems with spaces in file names on some hosts.
-
----
-
-## Contact
-
-- **Email:** danielfatolu162@gmail.com
-- **Phone:** +234 706 165 2280
-- **LinkedIn:** [linkedin.com/in/daniel-fatolu-52026a311](https://linkedin.com/in/daniel-fatolu-52026a311)
-- **X:** [@danielrffg](https://x.com/danielrffg)
-- **Location:** Bells University of Technology, Ota, Ogun State, Nigeria
-
----
-
-## License
-
-This project is open for learning and inspiration. Please don't copy it as your own personal portfolio without permission.
-
-© 2026 Charles. All rights reserved.
+- The mobile menu switches on at 860px wide. The number is in `style.css` (`@media (max-width: 860px)`) and in `app.js` (`MOBILE_BREAKPOINT`). Change both together.
+- Animations are light: a soft fade-up as sections appear and small hover effects. Visitors with "reduce motion" turned on get none.
+- Test locally with the VS Code Live Server extension.
